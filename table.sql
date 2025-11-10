@@ -27,9 +27,9 @@ INSERT INTO EXERCICIOS (exercicios_nome, series, grupo_id)
 VALUES
 ('Supino Reto', 4, 1),
 ('Agachamento', 5, 2),
-('Remada Curvada', 4, 3),
+('Remada Curvada', 4, 2),
 ('Rosca Bíceps', 3, 4),
-('Tríceps Pulley', 3, 4);
+('Tríceps Pulley', 3, 5);
 
 CREATE TABLE TREINOS (
 treinos_id SERIAL PRIMARY KEY,
@@ -61,3 +61,66 @@ T.dia_treino
 FROM TREINOS AS T
 INNER JOIN EXERCICIOS AS E ON T.exercicios_id = E.exercicios_id
 INNER JOIN GRUPOS_MUSCULARES AS G ON E.grupo_id = G.grupo_id;
+
+/* Exercicio 1*/
+SELECT 
+E.exercicios_nome AS "Exercicio",
+G.nome_grupo AS "Grupo muscular"
+
+FROM EXERCICIOS AS E 
+INNER JOIN GRUPOS_MUSCULARES AS G
+ON E.grupo_id = G.grupo_id;
+
+
+/* Exercicios 2*/
+SELECT
+    E.exercicios_nome AS "Exercicio",
+    G.nome_grupo AS "Grupo Muscular"
+
+FROM EXERCICIOS AS E
+INNER JOIN GRUPOS_MUSCULARES AS G
+ON E.grupo_id = G.grupo_id
+WHERE G.nome_grupo = 'Pernas';
+
+
+/* Exercicios 3 */ 
+SELECT 
+T.aluno_nome AS "Aluno",
+E.exercicios_nome AS "Exercicio",
+G.nome_grupo AS "Grupo Muscular",
+E.series AS "Series"
+
+FROM TREINOS AS T
+INNER JOIN EXERCICIOS AS E
+ON T.exercicios_id = E.exercicios_id
+WHERE T.aluno_nome = 'Maria Souza';
+
+
+/* Exercicios 4 */
+SELECT 
+E.exercicios_nome AS "Exercicios",
+G.nome_grupo AS "Grupo Muscular"
+
+FROM EXERCICIOS AS E 
+LEFT JOIN GRUPOS_MUSCULARES AS G 
+ON E.grupo_id = G.grupo_id;
+
+/* Exercicio 5 */
+ SELECT 
+ E.exercicios_nome AS "Exercicios sem treino"
+
+ FROM EXERCICIOS AS E 
+ LEFT JOIN TREINOS AS T 
+ ON E.exercicios_id = T.exercicios_id
+ WHERE T.exercicios_id IS NULL;
+
+
+ /* Exercicio 6 */ 
+ SELECT 
+ E.exercicios_nome AS "Exercicio",
+ G.nome_grupo AS "Grupos Musculares",
+ E.series AS "Series"
+
+ FROM EXERCICIOS AS E 
+ INNER JOIN GRUPOS_MUSCULARES AS G
+ ON E.grupo_id = G.grupo_id;
