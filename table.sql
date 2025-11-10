@@ -85,15 +85,17 @@ WHERE G.nome_grupo = 'Pernas';
 
 /* Exercicios 3 */ 
 SELECT 
-T.aluno_nome AS "Aluno",
-E.exercicios_nome AS "Exercicio",
-G.nome_grupo AS "Grupo Muscular",
-E.series AS "Series"
-
+    T.aluno_nome AS "Aluno",
+    E.exercicios_nome AS "Exercicio",
+    G.nome_grupo AS "Grupo Muscular",
+    E.series AS "Series"
 FROM TREINOS AS T
-INNER JOIN EXERCICIOS AS E
-ON T.exercicios_id = E.exercicios_id
+INNER JOIN EXERCICIOS AS E 
+    ON T.exercicios_id = E.exercicios_id
+INNER JOIN GRUPOS_MUSCULARES AS G 
+    ON E.grupo_id = G.grupo_id
 WHERE T.aluno_nome = 'Maria Souza';
+
 
 
 /* Exercicios 4 */
